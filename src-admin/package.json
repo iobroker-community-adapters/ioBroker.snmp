@@ -15,7 +15,7 @@
         "@iobroker/gui-components": "^10.4.6",
         "@iobroker/json-config": "^10.1.22",
         "@iobroker/types": "^7.2.5",
-        "@module-federation/runtime": "^2.9.2",
+        "@module-federation/runtime": "^2.9.5",
         "@module-federation/vite": "^1.24.0",
         "@mui/icons-material": "^9.5.0",
         "@mui/material": "^9.5.0",
