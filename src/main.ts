@@ -339,6 +339,19 @@ class Snmp extends utils.Adapter {
                 native: {},
             });
             await this.initObject({
+                _id: `${pId}.info.unreachable`,
+                type: 'state',
+                common: {
+                    name: `${pId}.info.unreachable`,
+                    desc: 'true if device is not reachable',
+                    write: false,
+                    read: true,
+                    type: 'boolean',
+                    role: 'indicator.maintenance.unreach',
+                },
+                native: {},
+            });
+            await this.initObject({
                 _id: `${pId}.info.error`,
                 type: 'state',
                 common: {
@@ -658,6 +671,7 @@ class Snmp extends utils.Adapter {
         // (re)set device online and alarm status
         await this.setStateAsync(`${pCTX.id}.info.error`, { val: false, ack: true, q: 0x00 });
         await this.setStateAsync(`${pCTX.id}.info.online`, { val: false, ack: true, q: 0x00 });
+        await this.setStateAsync(`${pCTX.id}.info.unreachable`, { val: true, ack: true, q: 0x00 });
 
         // stop existing timers and close session if one exists
         if (pCTX.retryTimer) {
@@ -769,6 +783,7 @@ class Snmp extends utils.Adapter {
         pErr: string | null,
     ): Promise<void> {
         await this.setStateAsync(`${pCTX.id}.info.online`, { val: pOnline, ack: true, q: 0x00 });
+        await this.setStateAsync(`${pCTX.id}.info.unreachable`, { val: !pOnline, ack: true, q: 0x00 });
 
         let err: string | null = 'RequestTimedOutError: Request timed out';
         if (pErr) {
@@ -2350,6 +2365,7 @@ class Snmp extends utils.Adapter {
             try {
                 void this.setState(`${CTX.id}.info.error`, { val: false, ack: true, q: 0x00 });
                 void this.setState(`${CTX.id}.info.online`, { val: false, ack: true, q: 0x00 });
+                void this.setState(`${CTX.id}.info.unreachable`, { val: true, ack: true, q: 0x00 });
             } catch {
                 /* */
             }

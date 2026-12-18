@@ -85,6 +85,7 @@ session (unless `optNoCloseOnError`), which in turn triggers the retry through `
 |---|---|
 | `info.connection` | true while at least one device is online |
 | `<devId>.info.online` / `.error` / `.error_text` | per-device status, referenced by `common.statusStates` |
+| `<devId>.info.unreachable` | always `!info.online`, role `indicator.maintenance.unreach` (typedetector) |
 | `<devId>.<oidName>` | the decoded value; `oidName` dots become folders |
 | `<devId>.<oidName>-type` | snmp object type, only with `optTypeStates` |
 | `<devId>.<oidName>-raw` | raw varbind as json, only with `optRawStates` |

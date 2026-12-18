@@ -287,6 +287,7 @@ info, так что собрать их можно без перевода вс�
 | `snmp.<экземпляр>.info.connection` | boolean    | indicator.connected  | true, пока отвечает хотя бы одно устройство                                                  |
 | `<устройство>`                     | device     | -                    | `common.statusStates` указывает на два состояния ниже                                        |
 | `<устройство>.info.online`         | boolean    | indicator.reachable  | true, пока устройство отвечает                                                               |
+| `<устройство>.info.unreachable`    | boolean    | indicator.maintenance.unreach | всегда инвертированное значение `info.online`                                       |
 | `<устройство>.info.error`          | boolean    | indicator.error      | true после ошибки, после следующего удачного чтения снова false                              |
 | `<устройство>.info.error_text`     | string     | text                 | текст последней ошибки                                                                       |
 | `<устройство>.<имя OID>`           | см. формат | см. ниже             | прочитанное значение; точки в имени OID превращаются в папки                                 |
