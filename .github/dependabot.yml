@@ -28,3 +28,5 @@ updates:
       timezone: 'Europe/Berlin'
       cronjob: '26 3 10 * *'
     open-pull-requests-limit: 15
+    cooldown:
+      default-days: 7
