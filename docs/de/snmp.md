@@ -317,6 +317,7 @@ dieses Geräts und je einen State pro aktiver OID der zugeordneten OID-Gruppe:
 | `snmp.<Instanz>.info.connection` | boolean      | indicator.connected | true, solange mindestens ein Gerät antwortet                               |
 | `<Gerät>`                        | device       | -                   | `common.statusStates` zeigt auf die beiden States darunter                 |
 | `<Gerät>.info.online`            | boolean      | indicator.reachable | true, solange das Gerät antwortet                                          |
+| `<Gerät>.info.unreachable`       | boolean      | indicator.maintenance.unreach | immer der invertierte Wert von `info.online`                     |
 | `<Gerät>.info.error`             | boolean      | indicator.error     | true nach einem Fehler, nach dem nächsten erfolgreichen Lesen wieder false |
 | `<Gerät>.info.error_text`        | string       | text                | die Meldung des letzten Fehlers                                            |
 | `<Gerät>.<OID-Name>`             | siehe Format | siehe unten         | der gelesene Wert; Punkte im OID-Namen werden zu Ordnern                   |
