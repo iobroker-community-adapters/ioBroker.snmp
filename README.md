@@ -47,6 +47,7 @@ For details see the documentation referenced below.
    ### **WORK IN PROGRESS**
 -->
 ### **WORK IN PROGRESS**
+- (copilot) Adapter requires node.js >= 22.22.2 now
 - (@GermanBluefox) Added state `info.unreachable` with role `indicator.maintenance.unreach` for every device (#774)
 
 ### 4.0.1 (2026-10-22)
